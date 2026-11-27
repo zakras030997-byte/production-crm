@@ -1,0 +1,269 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Закупки · Производственная CRM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183f36;background:#f4f4ef;font:16px/1.5 system-ui,-apple-system,sans-serif}
+nav{background:#183f36;color:white}nav div,main{max-width:1140px;margin:auto;padding:18px 4vw}nav div{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.brand{font-weight:700;letter-spacing:-.03em}.brand::before{content:"";display:inline-block;width:14px;height:14px;border:3px solid #e7c66d;border-top:0;transform:skewY(-12deg);margin-right:12px}nav span:last-child{color:#dce8d9;font-size:13px}
+main{padding-top:42px;padding-bottom:55px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,56px);line-height:1.1;letter-spacing:-.055em}h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.045em}
+.intro{color:#52675e;margin:8px 0 26px}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:20px}
+article,aside{border:1px solid #d6ddd4;border-radius:16px;background:#fff;padding:25px;align-self:start}article+article{margin-top:16px}.meta{font-size:13px;color:#4a6358;margin-bottom:4px}
+.metrics{display:flex;flex-wrap:wrap;gap:15px 24px;padding:18px 0;margin:14px 0 18px;border-block:1px solid #dde4da}.metrics div{font-size:12px;color:#4a6358}.metrics b{display:block;color:#173e34;font-size:24px}
+h3{font-size:17px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 16px;text-align:left}td,th{padding:8px 10px;border-bottom:1px solid #e4e8e1}th{background:#f2f5ed;font-size:12px}summary{cursor:pointer;padding:12px 0;font-weight:600}summary:focus-visible{outline:2px solid #34705e}details{border-top:1px solid #dce3d9}small{color:#5b6d63}
+aside{background:#eaf0e4}aside h2{font-size:22px;margin-bottom:18px}dl{margin:0}dt{font-weight:650}dd{margin:2px 0 16px;color:#40584b;font-size:14px}dd:last-child{margin-bottom:0}
+@media(max-width:780px){.layout{grid-template-columns:1fr}article,aside{padding:18px}main{padding-top:25px}}
+
+.comparison{margin:22px 0}.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:12px 0}
+.offer{padding:16px;border:1px solid #cfd9cb;border-radius:12px;background:#fafbf7}.offer.selected{border-color:#31755a;background:#eff6eb}
+.offer h4{margin:0;font-size:17px}.offer .price{margin-top:12px;font-weight:720;font-size:25px;line-height:1.1}
+.offer dl{display:grid;grid-template-columns:auto auto;gap:8px 5px;margin:16px 0}
+.offer dt,.offer dd{margin:0;font-size:12px}.offer dt{font-weight:400}.offer dd{text-align:right;font-weight:640}
+.offer button,.offer a,.chosen{display:block;width:100%;text-align:center;padding:9px 4px;border-radius:7px;font:600 14px system-ui}
+.offer button,.offer a{background:#1c4c3c;color:white;cursor:pointer;border:0}.chosen{color:#1c4c3c}
+.offer .remove{background:transparent;color:#7e3b30;font-size:12px}.offer .meta{overflow-wrap:anywhere}
+.entry{margin-top:12px}.entry summary{color:#256144}.entry p{font-size:13px;margin-bottom:12px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.fields label{font-size:13px}.fields input{display:block;width:100%;border:1px solid #afbfb3;border-radius:6px;padding:8px;font:inherit}
+.entry button{border:0;border-radius:7px;background:#1c4c3c;color:white;padding:10px 16px;margin:12px 0;cursor:pointer}
+.scope{margin:7px 0 16px;font-size:14px}.scope a,.offer a.view-ops{color:#22563f;background:transparent}.link-record form{display:grid;gap:9px;padding:12px 0}.link-record select{max-width:100%}section[id^="activity-"] h4{margin:15px 0 3px;font-size:14px}
+.worktabs,.category-tabs,.dir-tools{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:15px 0}
+.worktabs{border-bottom:1px solid #ced9cf;padding:0 0 8px}.worktabs button,.category-tabs button,.dir-tools button.danger{cursor:pointer;border:1px solid #ccd8ce;background:#fff;color:#284f40;border-radius:7px;padding:7px 10px}
+.worktabs [aria-pressed=true],.category-tabs [aria-pressed=true]{background:#1b493b;color:white}.category-tabs [aria-pressed=true] small{color:#fff}
+.dir-tools .entry{flex:1}.dir-tools button.danger{font-size:12px;color:#7e4035}.entry summary{font-size:14px}.subtotal{padding:10px 0}.subtotal b{margin-left:6px}.offer p{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.stock-card{display:flex;flex-direction:column;gap:16px;margin:20px 0;border:1px solid #cbd6ce;border-radius:12px;padding:clamp(12px,3vw,22px);min-width:0}
+.stock-heading,.stock-switch,.stock-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px}
+.stock-heading{justify-content:space-between}.stock-heading h3{font-size:24px}.stock-switch{gap:2px;border-radius:8px;background:#edf1ec;padding:3px}
+.stock-card button,.stock-action summary{font:600 14px system-ui;cursor:pointer;border-radius:6px;padding:9px 12px}
+.stock-switch button{background:transparent;border:1px solid transparent;color:#345348}.stock-switch [aria-pressed=true]{background:white;border-color:#b9cabe}
+.stock-balances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stock-balances>div{padding:13px;background:#f3f5f0;border-radius:8px}.stock-balances>div:first-child{background:#e5efe7}
+.stock-balances strong,.stock-balances small{display:block}.stock-balances strong{font-size:clamp(22px,3vw,32px);font-variant-numeric:tabular-nums}.stock-balances span{font-size:14px}
+.stock-history{min-width:0}.stock-history h4{margin:0}.stock-history .scroll{max-width:100%}
+.stock-action{border:0}.stock-action summary{color:#255240;border:1px solid #abc0b2;list-style:none}.stock-action summary::-webkit-details-marker{display:none}
+.stock-action[open]{order:2;width:100%}.stock-action[open] summary{background:#ecf2ea}.stock-action form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;padding:12px 0}
+.stock-action label{display:grid;gap:3px;font-size:13px}.stock-action input,.stock-action select{font:inherit;padding:8px;border:1px solid #acbbb1;border-radius:5px;min-width:0}.stock-action form button{background:#214c3a;color:white;border:0;align-self:end}
+ .stock-item-link,.stock-card a{font-weight:650;color:#205a43;text-underline-offset:3px}
+.stock-drill>button{float:right;position:relative;margin:12px;padding:6px 10px;cursor:pointer;background:white;border:1px solid #b1c6b6;border-radius:6px}
+.stock-register>div.scroll tbody tr{cursor:pointer}.stock-register>div.scroll tbody tr:hover{background:#eff5ef}.stock-register>h3{margin-top:20px}.stock-register>.stock-action{margin:8px 0}
+@media(max-width:540px){.stock-card{padding:12px}.layout>section,.layout article{min-width:0}.stock-history table{min-width:420px}}
+.stock-hint{color:#52675e;font-size:14px;margin:4px 0 10px}.layout>div,article{min-width:0}button:focus-visible,a:focus-visible{outline:2px solid #226347;outline-offset:2px}
+.hub-pane{margin:20px 0}.hub-tool{margin-top:6px;border:1px solid #d6ddd4;border-radius:8px;padding:0 12px}.hub-tool summary{color:#224f40}.hub-tool[open]{background:#fafbf7}.hub-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:9px;padding:6px 0 14px}.hub-form label{display:grid;gap:3px;color:#334d41;font-size:14px}.hub-form input,.hub-form textarea,.hub-form select{min-width:0;width:100%;padding:8px;font:inherit;border:1px solid #a7b9ae;border-radius:6px}.hub-form textarea{min-height:5em}.hub-form p,.hub-form small,.hub-result{grid-column:1/-1}.hub-form button{justify-self:start;grid-column:1/-1;background:#214c3a;color:white;border:0;border-radius:6px;padding:9px 15px;cursor:pointer}.hub-form button:disabled{opacity:.65}.hub-result:empty{display:none}.hub-result{overflow-wrap:anywhere}.hub-result ul{margin:4px 0;padding-left:20px}
+</style></head><body><nav><div><span class="brand">Производственная CRM</span><span>Локальный стенд</span></div></nav>
+<main data-revision="<!-- REVISION -->"><button id="fresh-data" type="button" hidden>Данные изменились · обновить панель</button><h1>Закупки и приёмка</h1><p class="intro">Учебные данные · Снимок SQLite</p>
+<div class="layout"><section aria-label="Закупки"><!-- PURCHASES --></section>
+<aside><h2>Какие реестры добавить</h2><dl>
+
+<dt>Производственные заказы</dt><dd>Связать партию сырья с заказом, выпуском, браком и себестоимостью.</dd>
+<dt>Клиенты и сбыт</dt><dd>Проследить путь от заявки клиента до отгрузки и поступления денег.</dd>
+</dl></aside></div></main><script>
+const names = ["receipts","payments","documents","offers","directory","warehouse","tools","accounts"];
+function show(article, tab, category) {
+  if (!names.includes(tab)) tab = "receipts";
+  const panels = [...article.querySelectorAll("[data-group-panel]")];
+  const active = panels.find(el => el.dataset.groupPanel === category) ||
+                 panels.find(el => el.querySelector(".offer")) || panels[0];
+  for (const group of panels) group.hidden = group !== active;
+  for (const button of article.querySelectorAll("[data-group]"))
+    button.setAttribute("aria-pressed", String(button.dataset.group === active?.dataset.groupPanel));
+  for (const button of article.querySelectorAll(".worktabs [data-tab]"))
+    button.setAttribute("aria-pressed", String(button.dataset.tab === tab));
+  for (const panel of article.querySelectorAll("[data-pane]")) panel.hidden = panel.dataset.pane !== tab;
+  article.querySelector('[id^="activity-"]').hidden = !["receipts","payments","documents"].includes(tab);
+  return active?.dataset.groupPanel || "";
+}
+
+function position(action) {
+  const x=scrollX, y=scrollY;
+  document.body.style.minHeight = (y + innerHeight) + "px";
+  action();
+  scrollTo({left:x,top:y,behavior:"instant"});
+}
+
+const initial = new URL(location.href);
+function openStock(article,url){
+  const drill=article.querySelector(".stock-drill");
+  if(!drill) return;
+  let item=url.searchParams.get("item");
+  const cards=[...drill.querySelectorAll("[data-stock-item]")];
+  const legacy=cards.find(card=>card.dataset.lot && ("#"+card.id===url.hash || "#lot-"+card.dataset.lot===url.hash));
+  if(url.searchParams.has("purchase") && url.searchParams.get("purchase")!==article.dataset.purchase) item=null;
+  if(!item && legacy) item=legacy.dataset.stockItem;
+  drill.hidden=!cards.some(card=>card.dataset.stockItem===item);
+  for(const card of cards) card.hidden=card.dataset.stockItem!==item;
+  drill.id="stock-item-"+article.dataset.purchase+"-"+(item||"none");
+}
+for(const article of document.querySelectorAll("[data-purchase]")) openStock(article,initial);
+for (const article of document.querySelectorAll("[data-purchase]"))
+  show(article,initial.searchParams.get("tab") || (initial.hash.startsWith("#offers-")?"offers":"receipts"),initial.searchParams.get("category"));
+
+function localTab(article,tab,category) {
+  position(() => {
+    const group=show(article,tab,category);
+    const url=new URL(location.href);
+    url.hash="";
+    url.searchParams.set("purchase",article.dataset.purchase);
+    url.searchParams.set("tab",tab);
+    if(group) url.searchParams.set("category",group);
+    history.replaceState(null,"",url);
+  });
+}
+
+let pending=null;
+let writing=false;
+async function refresh(article,url,body=null,requestedTab=null,form=null) {
+  if(writing) return;
+  pending?.abort();
+  const controller=new AbortController();
+  pending=controller;
+  writing=body!==null;
+  try {
+    const response=await fetch(url,{method:body?"POST":"GET",body,signal:controller.signal});
+    let doc=new DOMParser().parseFromString(await response.text(),"text/html");
+    if(!response.ok) throw new Error(doc.querySelector("p")?.textContent || "Ошибка обновления");
+    let dest=new URL(response.url);
+    if(body && new URL(url,location.href).pathname.startsWith("/warehouse/")){
+      dest=new URL(location.href);
+      dest.searchParams.set("purchase",article.dataset.purchase);
+      dest.searchParams.set("tab","warehouse");
+      const selected=article.querySelector(".stock-drill .stock-card:not([hidden])");
+      if(selected) dest.searchParams.set("item",selected.dataset.stockItem);
+      if(dest.searchParams.get("scope") !== new URL(response.url).searchParams.get("scope") ||
+         dest.searchParams.get("purchase") !== new URL(response.url).searchParams.get("purchase")){
+        const current=await fetch(dest,{signal:controller.signal});
+        if(!current.ok) throw new Error("Операция записана. Обновите журнал для сверки.");
+        doc=new DOMParser().parseFromString(await current.text(),"text/html");
+      }
+    }
+    const fresh=doc.querySelector('article[data-purchase="'+article.dataset.purchase+'"]');
+    if(!fresh) throw new Error("Закупка не найдена");
+
+    const tab=requestedTab || dest.searchParams.get("tab") || article.querySelector('[data-tab][aria-pressed="true"]').dataset.tab;
+    const group=dest.searchParams.get("category") || article.querySelector('[data-group][aria-pressed="true"]')?.dataset.group;
+    position(()=>{
+      if(body && new URL(url,location.href).pathname.startsWith("/warehouse/")){
+        for(const other of document.querySelectorAll("article[data-purchase]")){
+          if(other===article) continue;
+          const updated=doc.querySelector('article[data-purchase="'+other.dataset.purchase+'"]');
+          if(updated){
+            const active=other.querySelector('[data-tab][aria-pressed="true"]')?.dataset.tab;
+            other.replaceWith(updated);
+            show(updated,active);
+          }
+        }
+      }
+
+      article.replaceWith(fresh);
+      openStock(fresh,dest);
+      const visibleCard=fresh.querySelector(".stock-drill:not([hidden]) [data-stock-item]:not([hidden])");
+      if(visibleCard) dest.searchParams.set("item",visibleCard.dataset.stockItem);
+      const category=show(fresh,tab,group);
+      dest.hash="";
+      dest.searchParams.set("tab",tab);
+      if(category) dest.searchParams.set("category",category);
+      history.replaceState(null,"",dest);
+    });
+  } catch(err) {
+    if(err.name==="AbortError") return;
+    const feedback=form || article.querySelector(".worktabs");
+    let error=feedback.querySelector('[role="alert"]');
+    if(!error){error=document.createElement("p");error.setAttribute("role","alert");feedback.append(error);}
+    error.textContent=err.message;
+  } finally {
+    if(pending===controller){pending=null;writing=false;}
+  }
+}
+
+document.addEventListener("click",event=>{
+  const itemLink=event.target.closest(".stock-item-link") || event.target.closest(".stock-register>div.scroll tbody tr")?.querySelector(".stock-item-link");
+  const closer=event.target.closest("[data-close-stock]");
+  if((itemLink||closer) && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
+    event.preventDefault();
+    const article=(itemLink||closer).closest("article");
+    const url=new URL(itemLink?itemLink.href:location.href);
+    if(closer){url.searchParams.delete("item");url.hash="";}
+    openStock(article,url);
+    history.replaceState(null,"",url);
+    if(itemLink) article.querySelector(".stock-drill>button")?.focus({preventScroll:true});
+    else article.querySelector(".stock-item-link")?.focus({preventScroll:true});
+    return;
+  }
+  const button=event.target.closest("[data-tab],[data-group]");
+  if(button){
+    const article=button.closest("article");
+    localTab(article,button.dataset.tab || "directory",button.dataset.group || article.querySelector('[data-group][aria-pressed="true"]')?.dataset.group);
+    return;
+  }
+  const link=event.target.closest('article a[href*="scope="]');
+  if(location.protocol!=="http:" || !link || link.hasAttribute("data-full-nav") || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  refresh(link.closest("article"),link.href,null,link.closest(".comparison")?"receipts":null);
+});
+async function runHub(form){
+  const output=form.querySelector(".hub-result"), button=form.querySelector("button");
+  if(button.disabled) return;
+  button.disabled=true;
+  output.textContent="Запрос в локальный хаб…";
+  try{
+    const response=await fetch(form.action,{method:"POST",body:new URLSearchParams(new FormData(form))});
+    if(!response.ok){
+      const doc=new DOMParser().parseFromString(await response.text(),"text/html");
+      throw new Error(doc.querySelector("p")?.textContent || "Хаб недоступен.");
+    }
+    const {lines}=await response.json();
+    const list=document.createElement("ul");
+    for(const line of lines){
+      const row=document.createElement("li");
+      row.textContent=line;
+      list.append(row);
+    }
+    output.replaceChildren(list);
+  }catch(error){output.textContent=error.message;}
+  finally{button.disabled=false;}
+}
+document.addEventListener("submit",event=>{
+  const form=event.target;
+  if(form.getAttribute("action")==="/tools/run"){
+    event.preventDefault();
+    runHub(form);
+    return;
+  }
+  if(/^\/(stock-order|accounts|documents|operator)\//.test(form.getAttribute("action") || "")) return;
+  if(location.protocol!=="http:" || !form.closest("article") || event.defaultPrevented) return;
+  event.preventDefault();
+  const data=new URLSearchParams(new FormData(form));
+  if(event.submitter?.name) data.set(event.submitter.name,event.submitter.value);
+  refresh(form.closest("article"),form.action,data,null,form);
+});
+// Проверять только открытую видимую панель. Незавершённую форму сохраняет пользователь.
+const freshButton=document.querySelector("#fresh-data");
+freshButton.addEventListener("click",()=>location.reload());
+let checking=false;
+async function checkRevision(){
+  if(checking || document.hidden || location.protocol!=="http:" || writing) return;
+  checking=true;
+  try{
+    const res=await fetch("/revision",{cache:"no-store"});
+    if(!res.ok || (await res.text())===document.querySelector("main").dataset.revision) return;
+    if(document.querySelector('details[open]') || document.activeElement?.matches("input,select,textarea")){
+      freshButton.hidden=false;
+    }else location.reload();
+  }catch{}finally{checking=false;}
+}
+window.addEventListener("focus",checkRevision);
+document.addEventListener("visibilitychange",checkRevision);
+if(location.protocol==="http:") setInterval(checkRevision,12000);
+const updates = typeof BroadcastChannel==="function" ? new BroadcastChannel("local-crm-stock-orders") : null;
+if(initial.searchParams.has("stock_updated")){
+  updates?.postMessage("changed");
+  initial.searchParams.delete("stock_updated");
+  history.replaceState(null,"",initial);
+}
+let pendingStockUpdate=false;
+function refreshStockWhenReady(){
+  if(pendingStockUpdate && !writing && !document.querySelector("details[open] form")) location.reload();
+}
+if(updates) updates.onmessage=()=>{
+  pendingStockUpdate=true;
+  refreshStockWhenReady();
+};
+document.addEventListener("toggle",refreshStockWhenReady,true);
+window.addEventListener("pageshow",event=>{if(event.persisted) location.reload();});
+</script></body></html>
